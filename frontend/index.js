@@ -94,9 +94,9 @@ function removeInteractions() {
 }
 
 
-var servient = new Wot.Core.Servient();
-servient.addClientFactory(new Wot.Http.HttpClientFactory());
-var helpers = new Wot.Core.Helpers(servient);
+var servient = new WoT.Core.Servient();
+servient.addClientFactory(new WoT.Http.HttpClientFactory());
+var helpers = new WoT.Core.Helpers(servient);
 
 $("#fetch").click(() => {
     get_td($("#td-url").val());
