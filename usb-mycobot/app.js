@@ -11,7 +11,8 @@ let angles = [0,0,0,0,0,0]
 let gripper = 0;
 
 //creating the serial channel with the robot, be sure to select the appropriate serial interface (e.g. "COM3" on Windows)
-let serial = mycobot.connect("/dev/ttyACM0",115200)
+const { SerialPort } = require("serialport")
+let serial = new SerialPort({ path: process.env.PORT_PATH || "/dev/ttyACM0", baudRate: 115200 })
 
 //Reset the robot position, color and gripper
 serial.write(mycobot.setColor(color.r, color.g, color.b))

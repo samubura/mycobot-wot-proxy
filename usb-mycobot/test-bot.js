@@ -2,15 +2,16 @@
 var mycobot = require("mycobot")
 
 // obj Based on SerialPort
-var obj = mycobot.connect("/dev/ttyACM0",115200)
+const { SerialPort } = require("serialport")
+var obj = new SerialPort({ path: process.env.PORT_PATH || "/dev/ttyACM0", baudRate: 115200 })
 
-var down_position = [0, -35, -100, 50, 0, -45]
+var down_position = [0, -30, -100, 50, 0, -45]
 
 var up_position = [0, 0, 0, 0, 0, -45]
 
-var speed = 30;
+var speed = 100;
 
-var delay = 5000;
+var delay = 1000;
 
 
 async function main(position, gripper) {
